@@ -8,6 +8,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { isRenderableChatSpec } from "@/chat/chat-spec";
 import { chatCatalog } from "@/chat/catalog";
 
 type ButtonVariant = "default" | "secondary" | "outline" | null;
@@ -104,7 +105,7 @@ export function ChatSpecRenderer({
   spec: Parameters<typeof Renderer>[0]["spec"];
   loading?: boolean;
 }) {
-  if (!spec?.root) return null;
+  if (!isRenderableChatSpec(spec)) return null;
   return (
     <JSONUIProvider registry={registry}>
       <Renderer loading={loading} registry={registry} spec={spec} />

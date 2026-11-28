@@ -3,6 +3,7 @@ import { createChatHook } from "@tanstack/ai-react/ui";
 import { MessageSquare } from "lucide-react";
 import { Link } from "react-router";
 
+import { ChatErrorBoundary } from "@/chat/ChatErrorBoundary";
 import {
   InlineAssistantBody,
   textFromTanStackParts,
@@ -55,7 +56,9 @@ const { useAppChat, useChatContext } = createChatHook({
         <article className="flex justify-start" data-role="assistant">
           <Card className="w-full max-w-full">
             <CardContent className="pt-4">
-              <InlineAssistantBody streamText={text} streaming={streaming} />
+              <ChatErrorBoundary>
+                <InlineAssistantBody streamText={text} streaming={streaming} />
+              </ChatErrorBoundary>
               {!text ? <Parts /> : null}
             </CardContent>
           </Card>

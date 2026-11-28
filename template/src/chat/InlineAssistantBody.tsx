@@ -5,6 +5,10 @@ import {
 } from "@json-render/core";
 import { useEffect, useState } from "react";
 
+import {
+  EMPTY_CHAT_SPEC_COMPILER_SEED,
+  isRenderableChatSpec,
+} from "@/chat/chat-spec";
 import { ChatSpecRenderer } from "@/chat/registry";
 
 export function InlineAssistantBody({
@@ -24,8 +28,11 @@ export function InlineAssistantBody({
       return;
     }
 
-    const compiler = createSpecStreamCompiler<Spec>();
+    const compiler = createSpecStreamCompiler<Spec>(
+      EMPTY_CHAT_SPEC_COMPILER_SEED,
+    );
     let accumulatedProse = "";
+    let latestSpec: Spec | null = null;
 
     const parser = createMixedStreamParser({
       onText: (line) => {
@@ -35,14 +42,20 @@ export function InlineAssistantBody({
       onPatch: (patch) => {
         const line = `${JSON.stringify(patch)}\n`;
         const { result } = compiler.push(line);
-        if (result && typeof result === "object" && "root" in result) {
-          setSpec(result);
+        if (isRenderableChatSpec(result as Spec)) {
+          latestSpec = result as Spec;
+          setSpec(latestSpec);
         }
       },
     });
 
     parser.push(streamText);
     parser.flush();
+
+    const finalResult = compiler.getResult() as Spec;
+    if (isRenderableChatSpec(finalResult)) {
+      setSpec(finalResult);
+    }
 
     setProse(accumulatedProse);
   }, [streamText]);
