@@ -22,8 +22,9 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@phmt/chat-catalog": ["./packages/chat-catalog/src/index.ts"]
     }
   },
-  "include": ["src"]
+  "include": ["src", "packages/chat-catalog/src"]
 }
