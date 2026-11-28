@@ -9,6 +9,9 @@
     "lint": "vp lint",
     "preview": "vp preview",
     "test": "vp test",
+    "pi:one-turn": "npm run one-turn --prefix pi-host",
+    "pi:host": "npm run serve --prefix pi-host",
+    "dev:pi-chat": "VITE_USE_PI_HOST=1 vp dev",
     "prepare": "vp config"
   },
   "dependencies": {

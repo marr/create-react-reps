@@ -14,8 +14,21 @@ const base =
       ? pagesBase
       : `${pagesBase}/`;
 
+const usePiHost = process.env.VITE_USE_PI_HOST === "1";
+const piHostPort = process.env.PI_HOST_PORT ?? "5190";
+
 export default defineConfig({
   base,
+  server: usePiHost
+    ? {
+        proxy: {
+          "/api/chat": {
+            target: `http://127.0.0.1:${piHostPort}`,
+            changeOrigin: true,
+          },
+        },
+      }
+    : undefined,
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),

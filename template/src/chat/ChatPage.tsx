@@ -1,8 +1,12 @@
-import { createChatClientOptions, fetchServerSentEvents } from "@tanstack/ai-react";
 import { createChatHook } from "@tanstack/ai-react/ui";
 import { MessageSquare } from "lucide-react";
 import { Link } from "react-router";
 
+import {
+  chatBackendLabel,
+  chatClientOptions,
+  THREAD_ID,
+} from "@/chat/chat-connection";
 import { ChatErrorBoundary } from "@/chat/ChatErrorBoundary";
 import {
   InlineAssistantBody,
@@ -17,15 +21,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
-const THREAD_ID = "phmt-inline-v0";
-
-const chatOptions = createChatClientOptions({
-  connection: fetchServerSentEvents("/api/chat"),
-  threadId: THREAD_ID,
-});
-
 const { useAppChat, useChatContext } = createChatHook({
-  options: chatOptions,
+  options: chatClientOptions,
   components: {
     layout: ({ Messages, Input }) => (
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 p-4">
@@ -109,7 +106,7 @@ function ChatChrome() {
               Inline chat (TanStack)
             </h1>
             <p className="text-sm text-muted-foreground">
-              SSE mock → json-render inline · Flexoki skin
+              {chatBackendLabel} · json-render inline · Flexoki skin
             </p>
           </div>
           <Button render={<Link to="/" />} size="sm" variant="outline">
