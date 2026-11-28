@@ -73,6 +73,9 @@ function Practice() {
           </Link>
           <div className="ml-auto flex items-center gap-2">
             <AccentPicker />
+            <Button render={<Link to="/chat" />} variant="outline">
+              Inline chat
+            </Button>
             <Button render={<Link to="/palette" />} variant="outline">
               <PaletteIcon aria-hidden="true" data-icon="inline-start" />
               Palette

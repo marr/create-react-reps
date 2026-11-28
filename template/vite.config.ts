@@ -2,6 +2,7 @@ import { fileURLToPath } from "node:url";
 
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
+import { chatApiPlugin } from "./src/chat/vite-chat-api-plugin.ts";
 import { defineConfig, lazyPlugins } from "vite-plus";
 
 // https://vite.dev/config/
@@ -58,5 +59,5 @@ export default defineConfig({
     include: ["src/**/*.test.{ts,tsx}"],
     disableConsoleIntercept: true,
   },
-  plugins: lazyPlugins(() => [react(), tailwindcss()]),
+  plugins: lazyPlugins(() => [react(), tailwindcss(), chatApiPlugin()]),
 });
