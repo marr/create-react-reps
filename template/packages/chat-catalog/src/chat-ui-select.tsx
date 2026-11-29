@@ -27,6 +27,7 @@ const contentStyle: CSSProperties = {
   border: "1px solid var(--chat-select-border, #ccc)",
   borderRadius: "0.5rem",
   boxShadow: "0 4px 12px rgb(0 0 0 / 0.12)",
+  color: "var(--chat-select-popup-text, #000)",
   marginTop: "0.25rem",
   maxHeight: "16rem",
   overflow: "auto",
@@ -36,6 +37,7 @@ const contentStyle: CSSProperties = {
 
 const itemStyle: CSSProperties = {
   borderRadius: "0.375rem",
+  color: "var(--chat-select-item-text, #000)",
   cursor: "default",
   fontSize: "0.875rem",
   padding: "0.375rem 0.5rem",
