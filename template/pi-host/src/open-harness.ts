@@ -1,9 +1,7 @@
 import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
 import {
   fauxAssistantMessage,
-  fauxProvider,
   fauxText,
-  createModels,
 } from "@earendil-works/pi-ai";
 import {
   AssistantEntry,
@@ -13,31 +11,36 @@ import {
   UserEntry,
 } from "@earendil-works/pi-durable";
 
+import { inlineCatalogSystemPrompt } from "./inline-system-prompt.js";
 import { buildMockInlineResponse } from "./mock-inline-response.js";
+import {
+  type InferenceMode,
+  resolvePiHostInference,
+} from "./model-config.js";
 
 const context = BACKGROUND_CONTEXT;
 
 export type SpikeHarness = {
   harness: Harness;
   root: Awaited<ReturnType<Harness["root"]>>;
+  inferenceMode: InferenceMode;
   queueInlineReply: (userText: string) => void;
 };
 
 export async function openSpikeHarness(): Promise<SpikeHarness> {
-  const faux = fauxProvider({ provider: "phmt-inline-faux" });
-  const models = createModels();
-  models.setProvider(faux.provider);
+  const inference = await resolvePiHostInference();
 
   const registry = createRegistry();
   const harness = await Harness.open(
     new MemoryStorage(),
-    { models, registry, identity: { attribution: null } },
+    { models: inference.models, registry, identity: { attribution: null } },
     context,
   );
 
   const root = await harness.root(context, {
     agent: {
-      model: { provider: "phmt-inline-faux", modelId: faux.getModel().id },
+      model: inference.modelRef,
+      instructions: inlineCatalogSystemPrompt(),
     },
   });
 
@@ -46,9 +49,11 @@ export async function openSpikeHarness(): Promise<SpikeHarness> {
   return {
     harness,
     root,
+    inferenceMode: inference.mode,
     queueInlineReply(userText: string) {
+      if (inference.mode !== "faux" || !inference.faux) return;
       const body = buildMockInlineResponse(userText);
-      faux.setResponses([
+      inference.faux.setResponses([
         fauxAssistantMessage([fauxText(body)]),
       ]);
     },
