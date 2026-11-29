@@ -4,6 +4,7 @@ import { defineRegistry, JSONUIProvider, Renderer } from "@json-render/react";
 
 import { chatCatalog } from "./catalog.ts";
 import { isRenderableChatSpec } from "./chat-spec.ts";
+import { ChatUiSelect } from "./chat-ui-select.tsx";
 
 type ButtonVariant = "default" | "secondary" | "outline" | null;
 
@@ -96,19 +97,49 @@ export function createChatRegistry(surfaces: ChatRegistrySurfaces) {
           options: Array<{ value: string; label: string }>;
         };
         return (
-          <label className="flex flex-col gap-1.5 text-sm">
-            <span className="font-medium">{label}</span>
-            <select
-              className="h-9 rounded-lg border border-input bg-background px-3"
-              defaultValue={value ?? options[0]?.value ?? ""}
-            >
-              {options.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-          </label>
+          <ChatUiSelect label={label} options={options} value={value} />
+        );
+      },
+      Table: ({ props }) => {
+        const { columns, rows, caption } = props as {
+          columns: string[];
+          rows: string[][];
+          caption: string | null;
+        };
+        return (
+          <div className="overflow-x-auto rounded-lg border border-input">
+            <table className="w-full text-sm">
+              {caption ? (
+                <caption className="px-3 py-2 text-left text-muted-foreground">
+                  {caption}
+                </caption>
+              ) : null}
+              <thead>
+                <tr className="border-b bg-muted/40">
+                  {columns.map((column) => (
+                    <th
+                      key={column}
+                      scope="col"
+                      className="px-3 py-2 text-left font-medium"
+                    >
+                      {column}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row, rowIndex) => (
+                  <tr key={rowIndex} className="border-b border-input/60 last:border-0">
+                    {row.map((cell, cellIndex) => (
+                      <td key={cellIndex} className="px-3 py-2 align-top">
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         );
       },
     },

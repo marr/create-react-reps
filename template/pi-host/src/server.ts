@@ -136,8 +136,26 @@ async function handleWatchGet(res: ServerResponse): Promise<void> {
 const server = createServer((req, res) => {
   const url = req.url?.split("?")[0];
   if (req.method === "GET" && url === "/health") {
-    res.writeHead(200, { "content-type": "application/json" });
-    res.end(JSON.stringify({ ok: true, backend: "pi-durable" }));
+    void getSpike()
+      .then((spike) => {
+        res.writeHead(200, { "content-type": "application/json" });
+        res.end(
+          JSON.stringify({
+            ok: true,
+            backend: "pi-durable",
+            inference: spike.inferenceMode,
+          }),
+        );
+      })
+      .catch((error) => {
+        res.writeHead(500, { "content-type": "application/json" });
+        res.end(
+          JSON.stringify({
+            ok: false,
+            error: error instanceof Error ? error.message : "pi-host error",
+          }),
+        );
+      });
     return;
   }
   if (req.method === "GET" && url === "/api/pi/watch") {

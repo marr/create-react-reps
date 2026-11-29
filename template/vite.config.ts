@@ -75,5 +75,9 @@ export default defineConfig({
     include: ["src/**/*.test.{ts,tsx}", "packages/**/*.test.{ts,tsx}"],
     disableConsoleIntercept: true,
   },
-  plugins: lazyPlugins(() => [react(), tailwindcss(), chatApiPlugin()]),
+  plugins: lazyPlugins(() => [
+    react(),
+    tailwindcss(),
+    ...(usePiHost ? [] : [chatApiPlugin()]),
+  ]),
 });

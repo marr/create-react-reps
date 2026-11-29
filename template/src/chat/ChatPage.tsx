@@ -21,15 +21,38 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
+function ThinkingIndicator() {
+  return (
+    <div
+      className="flex items-center gap-2 text-sm text-muted-foreground"
+      data-testid="chat-thinking"
+      role="status"
+    >
+      <span className="flex gap-1" aria-hidden="true">
+        <span className="size-1.5 animate-bounce rounded-full bg-current [animation-delay:-0.3s]" />
+        <span className="size-1.5 animate-bounce rounded-full bg-current [animation-delay:-0.15s]" />
+        <span className="size-1.5 animate-bounce rounded-full bg-current" />
+      </span>
+      Thinking…
+    </div>
+  );
+}
+
 const { useAppChat, useChatContext } = createChatHook({
   options: chatClientOptions,
   components: {
-    layout: ({ Messages, Input }) => (
-      <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 p-4">
-        <Messages />
-        <Input />
-      </div>
-    ),
+    layout: ({ Messages, Input }) => {
+      const chat = useChatContext();
+      const last = chat.messages[chat.messages.length - 1];
+      const waiting = chat.isLoading && last?.role === "user";
+      return (
+        <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 p-4">
+          <Messages />
+          {waiting ? <ThinkingIndicator /> : null}
+          <Input />
+        </div>
+      );
+    },
     message: function ChatMessage({ message, Parts }) {
       const chat = useChatContext();
       const isLast =
@@ -56,6 +79,7 @@ const { useAppChat, useChatContext } = createChatHook({
               <ChatErrorBoundary>
                 <InlineAssistantBody streamText={text} streaming={streaming} />
               </ChatErrorBoundary>
+              {!text && streaming ? <ThinkingIndicator /> : null}
               {!text ? <Parts /> : null}
             </CardContent>
           </Card>

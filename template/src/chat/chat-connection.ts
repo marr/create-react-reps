@@ -8,7 +8,7 @@ const usePiDurableHost = import.meta.env.VITE_USE_PI_HOST === "1";
 export const chatApiPath = usePiDurableHost ? "/api/chat" : "/api/chat";
 
 export const chatBackendLabel = usePiDurableHost
-  ? "Pi Durable (faux model) via pi-host"
+  ? "Pi Durable via pi-host"
   : "Vite mock SSE";
 
 export const chatClientOptions = createChatClientOptions({

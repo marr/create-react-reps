@@ -4,7 +4,7 @@ import { z } from "zod";
 
 /**
  * Stub catalog — names aligned with SPEC-01 / UI SDK vocabulary.
- * Registry uses Flexoki shadcn primitives in the app (not @ui-sdk yet).
+ * Select is rendered with @ui-sdk/react; other types still use app shadcn surfaces.
  */
 export const chatCatalog = defineCatalog(schema, {
   components: {
@@ -46,6 +46,15 @@ export const chatCatalog = defineCatalog(schema, {
         ),
       }),
       description: "Single-choice control (SPEC-01 select)",
+    },
+    Table: {
+      props: z.object({
+        columns: z.array(z.string()),
+        rows: z.array(z.array(z.string())),
+        caption: z.string().nullable(),
+      }),
+      description:
+        "Data table — columns: header labels; rows: 2D array of cell strings",
     },
   },
   actions: {},
