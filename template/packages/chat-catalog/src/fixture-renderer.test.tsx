@@ -43,4 +43,28 @@ describe("chat-catalog fixture renderer", () => {
     expect(screen.getByRole("columnheader", { name: "Channel" })).toBeTruthy();
     expect(screen.getAllByRole("cell", { name: "-12" })).toHaveLength(2);
   });
+
+  it("renders UI SDK Select from inline JSONL", () => {
+    const fixture = `Pick one.
+{"op":"add","path":"/root","value":"select-1"}
+{"op":"add","path":"/elements/select-1","value":{"type":"Select","props":{"label":"Output","value":"l","options":[{"value":"l","label":"L"},{"value":"r","label":"R"}]},"children":[]}}
+`;
+
+    const compiler = createSpecStreamCompiler<Spec>(EMPTY_CHAT_SPEC_COMPILER_SEED);
+    const parser = createMixedStreamParser({
+      onText: () => {},
+      onPatch: (patch) => {
+        compiler.push(`${JSON.stringify(patch)}\n`);
+      },
+    });
+    parser.push(fixture);
+    parser.flush();
+
+    const spec = compiler.getResult() as Spec;
+    const { ChatSpecRenderer } = createStubChatRegistry();
+    render(<ChatSpecRenderer spec={spec} />);
+
+    const combobox = screen.getByRole("combobox", { name: "Output" });
+    expect(combobox.textContent).toContain("L");
+  });
 });
