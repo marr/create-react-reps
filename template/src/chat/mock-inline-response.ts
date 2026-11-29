@@ -16,7 +16,7 @@ export function buildMockInlineResponse(userText: string): string {
           title: "Project",
           description: "Levels, pan and sends (stub)",
         },
-        children: ["copy-1", "field-1", "btn-1"],
+        children: ["copy-1", "table-1", "field-1", "btn-1"],
       },
     }),
     JSON.stringify({
@@ -25,6 +25,22 @@ export function buildMockInlineResponse(userText: string): string {
       value: {
         type: "Text",
         props: { body: `Prompt: ${userText.trim() || "(empty)"}` },
+        children: [],
+      },
+    }),
+    JSON.stringify({
+      op: "add",
+      path: "/elements/table-1",
+      value: {
+        type: "Table",
+        props: {
+          columns: ["Track", "Pan", "Send A"],
+          rows: [
+            ["Drums", "C", "0"],
+            ["Bass", "L3", "-6"],
+          ],
+          caption: "Mixer snapshot",
+        },
         children: [],
       },
     }),

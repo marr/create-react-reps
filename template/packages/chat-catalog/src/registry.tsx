@@ -111,6 +111,48 @@ export function createChatRegistry(surfaces: ChatRegistrySurfaces) {
           </label>
         );
       },
+      Table: ({ props }) => {
+        const { columns, rows, caption } = props as {
+          columns: string[];
+          rows: string[][];
+          caption: string | null;
+        };
+        return (
+          <div className="overflow-x-auto rounded-lg border border-input">
+            <table className="w-full text-sm">
+              {caption ? (
+                <caption className="px-3 py-2 text-left text-muted-foreground">
+                  {caption}
+                </caption>
+              ) : null}
+              <thead>
+                <tr className="border-b bg-muted/40">
+                  {columns.map((column) => (
+                    <th
+                      key={column}
+                      scope="col"
+                      className="px-3 py-2 text-left font-medium"
+                    >
+                      {column}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row, rowIndex) => (
+                  <tr key={rowIndex} className="border-b border-input/60 last:border-0">
+                    {row.map((cell, cellIndex) => (
+                      <td key={cellIndex} className="px-3 py-2 align-top">
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+      },
     },
   });
 

@@ -8,7 +8,7 @@ export function inlineCatalogSystemPrompt(): string {
       "You assist in a web chat that renders json-render inline UI (SPEC-01-style panels).",
     customRules: [
       "After brief conversational prose, emit JSONL patches that match the chat catalog components.",
-      "Prefer a Card root with Text, TextField, and Button children for simple project panels.",
+      "Prefer a Card root with Text, Table, TextField, and Button children for simple project panels.",
       "Do not wrap JSONL lines in markdown code fences.",
     ],
   });
