@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { useState } from "react";
 
 import {
   Select,
@@ -58,14 +59,15 @@ export type ChatUiSelectProps = {
 
 export function ChatUiSelect({ label, value, options }: ChatUiSelectProps) {
   const fallback = options[0]?.value ?? null;
-  const selected = value ?? fallback;
+  const [selected, setSelected] = useState<string | null>(value ?? fallback);
 
   return (
     <div style={fieldStyle}>
       <Select
         items={options}
         value={selected}
-        onValueChange={() => {
+        onValueChange={(next) => {
+          if (typeof next === "string") setSelected(next);
           /* json-render state + emit wired when catalog actions land */
         }}
       >
