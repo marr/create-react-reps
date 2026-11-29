@@ -4,6 +4,24 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+catalogs:
+  default:
+    '@testing-library/react':
+      specifier: 16.3.3
+      version: 16.3.3
+    '@types/react':
+      specifier: 19.3.0
+      version: 19.3.0
+    react:
+      specifier: 19.3.1
+      version: 19.3.1
+    react-dom:
+      specifier: 19.3.1
+      version: 19.3.1
+    typescript:
+      specifier: 7.0.2
+      version: 7.0.2
+
 overrides:
   vite: npm:@voidzero-dev/vite-plus-core@1.1.0
   vitest: 5.0.3
@@ -24,6 +42,9 @@ importers:
       '@json-render/react':
         specifier: ^0.23.2
         version: 0.23.2(react@19.3.1)(zod@4.6.7)
+      '@phmt/chat-catalog':
+        specifier: workspace:*
+        version: link:packages/chat-catalog
       '@tailwindcss/vite':
         specifier: ^4.3.3
         version: 4.3.5(@voidzero-dev/vite-plus-core@1.1.0(@types/node@26.6.6)(jiti@2.7.0)(typescript@7.0.2))
@@ -100,6 +121,37 @@ importers:
       vite-plus:
         specifier: 1.1.0
         version: 1.1.0(@types/node@26.6.6)(@vitest/ui@5.0.3)(happy-dom@20.14.6)(jiti@2.7.0)(typescript@7.0.2)
+
+  packages/chat-catalog:
+    dependencies:
+      '@json-render/core':
+        specifier: ^0.23.2
+        version: 0.23.2(zod@4.6.7)
+      '@json-render/react':
+        specifier: ^0.23.2
+        version: 0.23.2(react@19.3.1)(zod@4.6.7)
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@testing-library/react':
+        specifier: catalog:default
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@types/react':
+        specifier: catalog:default
+        version: 19.3.0
+      react:
+        specifier: catalog:default
+        version: 19.3.1
+      react-dom:
+        specifier: catalog:default
+        version: 19.3.1(react@19.3.1)
+      typescript:
+        specifier: catalog:default
+        version: 7.0.2
+      vitest:
+        specifier: 5.0.3
+        version: 5.0.3(@types/node@26.6.6)(@vitest/browser-preview@5.0.3)(@vitest/ui@5.0.3)(@voidzero-dev/vite-plus-core@1.1.0(@types/node@26.6.6)(jiti@2.7.0)(typescript@7.0.2))(happy-dom@20.14.6)
 
 packages:
 
@@ -994,6 +1046,9 @@ packages:
     resolution: {integrity: sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==}
     peerDependencies:
       '@types/react': ^19.3.0
+
+  '@types/react@19.3.0':
+    resolution: {integrity: sha512-N0rFCuH9YoxG9/m61l9MfpJKfmLOVU0em7ipIz6TRgSSkvReLB9vL85GB+yr8Bs5leqpvg96JSwF4ZS1s4viQg==}
 
   '@types/react@19.3.1':
     resolution: {integrity: sha512-HNTkBIm8zmHX8LUXX2vtZ/ONzehrV1J3abl2fUIiZ5qxTYRCj/z+rDeFwOltqCLl9lRdUTKWT41OLtYuFV/Arg==}
@@ -3299,6 +3354,16 @@ snapshots:
       picocolors: 1.1.1
       pretty-format: 27.5.1
 
+  '@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@babel/runtime': 7.29.15
+      '@testing-library/dom': 10.4.2
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+    optionalDependencies:
+      '@types/react': 19.3.0
+      '@types/react-dom': 19.3.0(@types/react@19.3.0)
+
   '@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.1))(@types/react@19.3.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.29.15
@@ -3336,9 +3401,18 @@ snapshots:
     dependencies:
       undici-types: 8.9.0
 
+  '@types/react-dom@19.3.0(@types/react@19.3.0)':
+    dependencies:
+      '@types/react': 19.3.0
+    optional: true
+
   '@types/react-dom@19.3.0(@types/react@19.3.1)':
     dependencies:
       '@types/react': 19.3.1
+
+  '@types/react@19.3.0':
+    dependencies:
+      csstype: 3.2.4
 
   '@types/react@19.3.1':
     dependencies:

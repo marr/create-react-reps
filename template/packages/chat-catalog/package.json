@@ -1,0 +1,29 @@
+{
+  "name": "@phmt/chat-catalog",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@json-render/core": "^0.23.2",
+    "@json-render/react": "^0.23.2",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "catalog:default",
+    "@types/react": "catalog:default",
+    "react": "catalog:default",
+    "react-dom": "catalog:default",
+    "typescript": "catalog:default",
+    "vitest": "catalog:default"
+  }
+}

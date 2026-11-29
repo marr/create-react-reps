@@ -32,6 +32,9 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
+      "@phmt/chat-catalog": fileURLToPath(
+        new URL("./packages/chat-catalog/src/index.ts", import.meta.url),
+      ),
     },
   },
   staged: {
@@ -69,7 +72,7 @@ export default defineConfig({
   },
   test: {
     environment: "happy-dom",
-    include: ["src/**/*.test.{ts,tsx}"],
+    include: ["src/**/*.test.{ts,tsx}", "packages/**/*.test.{ts,tsx}"],
     disableConsoleIntercept: true,
   },
   plugins: lazyPlugins(() => [react(), tailwindcss(), chatApiPlugin()]),

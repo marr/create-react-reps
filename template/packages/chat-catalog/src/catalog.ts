@@ -4,7 +4,7 @@ import { z } from "zod";
 
 /**
  * Stub catalog — names aligned with SPEC-01 / UI SDK vocabulary.
- * Registry uses Flexoki shadcn primitives (not @ui-sdk yet).
+ * Registry uses Flexoki shadcn primitives in the app (not @ui-sdk yet).
  */
 export const chatCatalog = defineCatalog(schema, {
   components: {
